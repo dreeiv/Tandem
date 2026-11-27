@@ -2,6 +2,7 @@
 
 <ul>
     @for (tarea of tareas; track tarea) {
+
     <li class="tarea" [class.completada]="tarea.completada" [class.pendiente]="!tarea.completada">
 
         {{ tarea.nombre }}
@@ -18,6 +19,10 @@
         <button (click)="solicitarCambioEstado(tarea)">
             Cambiar estado
         </button>
+
+        <a [routerLink]="['/tareas', tarea.id]">
+        Ver detalle
+        </a>
     </li>
     }
 </ul>

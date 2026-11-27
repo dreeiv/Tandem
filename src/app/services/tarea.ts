@@ -1,6 +1,7 @@
 import { Injectable, signal, computed, effect } from '@angular/core';
 
 export interface Tarea {
+  id: number;
   nombre: string;
   completada: boolean;
 }
@@ -9,6 +10,9 @@ export interface Tarea {
   providedIn: 'root',
 })
 export class TareaService {
+
+  private siguienteId = 1;
+  
   tareas = signal<Tarea[]>([]);
 
   tareasCompletadas = computed(() => this.tareas().filter((tarea) => tarea.completada).length);
@@ -25,9 +29,10 @@ export class TareaService {
     this.tareas.update((tareasActuales) => [
       ...tareasActuales,
       {
+        id: this.siguienteId++,
         nombre: nombre,
-        completada: false,
-      },
+        completada: false
+      }
     ]);
   }
 
@@ -50,5 +55,9 @@ export class TareaService {
         return elemento;
       }),
     );
+  }
+
+  obtenerTareaPorId(id: number): Tarea | undefined {
+    return this.tareas().find((tarea) => tarea.id === id);
   }
 }

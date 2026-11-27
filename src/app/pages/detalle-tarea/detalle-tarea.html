@@ -1,3 +1,9 @@
-<h1>Detalle de tarea</h1>
-
-<p>ID de la tarea: {{ idTarea }}</p>
+@if (tarea) {
+  <h1>Detalle de tarea</h1>
+  <p>ID de la tarea: {{ idTarea }}</p>
+  <p>Nombre: {{ tarea.nombre }}</p>
+  <p>Estado: {{ tarea.completada ? 'Completada' : 'Pendiente' }}</p>
+} @else {
+  <h1>Detalle de tarea</h1>
+  <p>No se encontró la tarea</p>
+}

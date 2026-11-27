@@ -1,9 +1,10 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Tarea } from '../../services/tarea';
+import { RouterLink } from '@angular/router';
 
 @Component({
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-lista-tareas',
   styleUrl: './lista-tareas.css',
   templateUrl: './lista-tareas.html',
