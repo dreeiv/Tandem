@@ -10,9 +10,8 @@ export interface Tarea {
   providedIn: 'root',
 })
 export class TareaService {
-
   private siguienteId = 1;
-  
+
   tareas = signal<Tarea[]>([]);
 
   tareasCompletadas = computed(() => this.tareas().filter((tarea) => tarea.completada).length);
@@ -20,8 +19,19 @@ export class TareaService {
   tareasPendientes = computed(() => this.tareas().filter((tarea) => !tarea.completada).length);
 
   constructor() {
+    const tareasGuardadas = localStorage.getItem('tareas');
+
+    if (tareasGuardadas !== null) {
+      const tareasCargadas: Tarea[] = JSON.parse(tareasGuardadas);
+
+      this.tareas.set(tareasCargadas);
+
+      this.siguienteId =
+        tareasCargadas.length > 0 ? Math.max(...tareasCargadas.map((tarea) => tarea.id)) + 1 : 1;
+    }
+
     effect(() => {
-      console.log('Cantidad de tareas:', this.tareas().length);
+      localStorage.setItem('tareas', JSON.stringify(this.tareas()));
     });
   }
 
@@ -31,8 +41,8 @@ export class TareaService {
       {
         id: this.siguienteId++,
         nombre: nombre,
-        completada: false
-      }
+        completada: false,
+      },
     ]);
   }
 
