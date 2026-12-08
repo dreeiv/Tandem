@@ -1,5 +1,21 @@
 <h1>Mis tareas</h1>
 
+<h2>Tareas recibidas desde la API</h2>
+
+<ul>
+  @for (todo of todos; track todo.id) {
+    <li>
+      {{ todo.id }} - {{ todo.title }}
+
+      @if (todo.completed) {
+        <span>Completada</span>
+      } @else {
+        <span>Pendiente</span>
+      }
+    </li>
+  }
+</ul>
+
 <app-formulario-tarea
   (agregar)="agregarTarea($event)"
 ></app-formulario-tarea>

@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormularioTarea } from '../../components/formulario-tarea/formulario-tarea';
 import { ListaTareas } from '../../components/lista-tareas/lista-tareas';
 import { EstadisticasTareas } from '../../components/estadisticas-tareas/estadisticas-tareas';
 import { TareaService } from '../../services/tarea';
-import { Tarea} from '../../services/tarea';
+import { Tarea } from '../../services/tarea';
+import { TareaApi, Todo } from '../../services/tarea-api';
 
 @Component({
   imports: [FormularioTarea, ListaTareas, EstadisticasTareas],
@@ -11,8 +12,17 @@ import { Tarea} from '../../services/tarea';
   styleUrl: './tareas.css',
   templateUrl: './tareas.html',
 })
-export class Tareas {
-  constructor(public tareaService: TareaService) {}
+export class Tareas implements OnInit {
+  ngOnInit(): void {
+    this.cargarTareas();
+  }
+
+  constructor(
+    public tareaService: TareaService,
+    private tareaApi: TareaApi,
+  ) {}
+
+  todos: Todo[] = [];
 
   agregarTarea(nombre: string): void {
     this.tareaService.agregarTarea(nombre);
@@ -24,5 +34,16 @@ export class Tareas {
 
   cambiarEstado(tarea: Tarea): void {
     this.tareaService.cambiarEstado(tarea);
+  }
+
+  cargarTareas(): void {
+    this.tareaApi.obtenerTareas().subscribe({
+      next: (datos) => {
+        this.todos = datos;
+      },
+      error: (error) => {
+        console.log('Ocurrió un error:', error);
+      },
+    });
   }
 }
