@@ -1,32 +1,50 @@
 <h1>Mis tareas</h1>
 
+@if (cargando) {
+<p>Cargando tareas...</p>
+}
+
+@if (errorCarga) {
+<p>No se pudieron cargar las tareas. Inténtalo nuevamente.</p>
+<button (click)="cargarTareas()">Reintentar</button>
+}
+
+@if (respuestaRecibida && !cargando && !errorCarga && todos.length === 0) {
+<p>No hay tareas disponibles.</p>
+}
+
 <h2>Tareas recibidas desde la API</h2>
+
+<button (click)="crearTareaPrueba()">
+  Probar POST
+</button>
+
+<button (click)="actualizarTareaPrueba()">
+  Probar PUT
+</button>
+
+<button (click)="eliminarTareaPrueba()">
+  Probar DELETE
+</button>
 
 <ul>
   @for (todo of todos; track todo.id) {
-    <li>
-      {{ todo.id }} - {{ todo.title }}
+  <li>
+    {{ todo.id }} - {{ todo.title }}
 
-      @if (todo.completed) {
-        <span>Completada</span>
-      } @else {
-        <span>Pendiente</span>
-      }
-    </li>
+    @if (todo.completed) {
+    <span>Completada</span>
+    } @else {
+    <span>Pendiente</span>
+    }
+  </li>
   }
 </ul>
 
-<app-formulario-tarea
-  (agregar)="agregarTarea($event)"
-></app-formulario-tarea>
+<app-formulario-tarea (agregar)="agregarTarea($event)"></app-formulario-tarea>
 
-<app-lista-tareas
-  [tareas]="tareaService.tareas()"
-  (eliminar)="eliminarTarea($event)"
-  (cambiarEstado)="cambiarEstado($event)"
-></app-lista-tareas>
+<app-lista-tareas [tareas]="tareaService.tareas()" (eliminar)="eliminarTarea($event)"
+  (cambiarEstado)="cambiarEstado($event)"></app-lista-tareas>
 
-<app-estadisticas-tareas
-  [completadas]="tareaService.tareasCompletadas()"
-  [pendientes]="tareaService.tareasPendientes()"
-></app-estadisticas-tareas>
+<app-estadisticas-tareas [completadas]="tareaService.tareasCompletadas()"
+  [pendientes]="tareaService.tareasPendientes()"></app-estadisticas-tareas>

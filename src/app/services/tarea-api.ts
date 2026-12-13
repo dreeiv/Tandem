@@ -17,4 +17,19 @@ export class TareaApi {
   obtenerTareas() {
     return this.http.get<Todo[]>('https://jsonplaceholder.typicode.com/todos');
   }
+
+  crearTarea(nuevaTarea: Todo) {
+    return this.http.post<Todo>('https://jsonplaceholder.typicode.com/todos', nuevaTarea);
+  }
+
+  actualizarTarea(id: number, tareaActualizada: Todo) {
+    return this.http.put<Todo>(
+      `https://jsonplaceholder.typicode.com/todos/${id}`,
+      tareaActualizada,
+    );
+  }
+
+  eliminarTarea(id: number) {
+    return this.http.delete(`https://jsonplaceholder.typicode.com/todos/${id}`);
+  }
 }

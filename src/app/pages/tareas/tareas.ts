@@ -23,6 +23,9 @@ export class Tareas implements OnInit {
   ) {}
 
   todos: Todo[] = [];
+  cargando: boolean = false;
+  errorCarga: boolean = false;
+  respuestaRecibida: boolean = false;
 
   agregarTarea(nombre: string): void {
     this.tareaService.agregarTarea(nombre);
@@ -37,12 +40,66 @@ export class Tareas implements OnInit {
   }
 
   cargarTareas(): void {
+    this.errorCarga = false;
+    this.cargando = true;
+
     this.tareaApi.obtenerTareas().subscribe({
       next: (datos) => {
         this.todos = datos;
+        this.cargando = false;
+        this.respuestaRecibida = true;
       },
       error: (error) => {
         console.log('Ocurrió un error:', error);
+        this.cargando = false;
+        this.errorCarga = true;
+      },
+    });
+  }
+
+  crearTareaPrueba(): void {
+    const nuevaTarea: Todo = {
+      userId: 1,
+      id: 201,
+      title: 'Aprender Spring Boot',
+      completed: false,
+    };
+
+    this.tareaApi.crearTarea(nuevaTarea).subscribe({
+      next: (respuesta) => {
+        console.log('Tarea creada:', respuesta);
+      },
+      error: (error) => {
+        console.log('Error al crear la tarea:', error);
+      },
+    });
+  }
+
+  actualizarTareaPrueba(): void {
+    const tareaActualizada: Todo = {
+      userId: 1,
+      id: 5,
+      title: 'Angular avanzado',
+      completed: true,
+    };
+
+    this.tareaApi.actualizarTarea(5, tareaActualizada).subscribe({
+      next: (respuesta) => {
+        console.log('Tarea actualizada:', respuesta);
+      },
+      error: (error) => {
+        console.log('Error al actualizar:', error);
+      },
+    });
+  }
+
+  eliminarTareaPrueba(): void {
+    this.tareaApi.eliminarTarea(5).subscribe({
+      next: (respuesta) => {
+        console.log('Tarea eliminada:', respuesta);
+      },
+      error: (error) => {
+        console.log('Error al eliminar:', error);
       },
     });
   }

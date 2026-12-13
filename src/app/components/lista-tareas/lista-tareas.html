@@ -1,7 +1,7 @@
 <h2>Mis tareas pendientes</h2>
 
 <ul>
-    @for (tarea of tareas; track tarea) {
+    @for (tarea of tareas; track tarea.id) {
 
     <li class="tarea" [class.completada]="tarea.completada" [class.pendiente]="!tarea.completada">
 
