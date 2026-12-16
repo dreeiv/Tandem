@@ -23,15 +23,19 @@
   Probar PUT
 </button>
 
-<button (click)="eliminarTareaPrueba()">
-  Probar DELETE
-</button>
-
 <ul>
   @for (todo of todos; track todo.id) {
   <li>
     {{ todo.id }} - {{ todo.title }}
 
+    <button (click)="eliminarTodo(todo)">
+      Eliminar
+    </button>
+
+    <button (click)="cambiarEstadoTodo(todo)">
+      Cambiar estado
+    </button>
+    
     @if (todo.completed) {
     <span>Completada</span>
     } @else {

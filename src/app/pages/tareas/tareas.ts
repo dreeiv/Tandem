@@ -13,20 +13,25 @@ import { TareaApi, Todo } from '../../services/tarea-api';
   templateUrl: './tareas.html',
 })
 export class Tareas implements OnInit {
+  
+  // Implementación de OnInit para cargar las tareas al iniciar el componente
   ngOnInit(): void {
     this.cargarTareas();
   }
 
+  // Inyectamos el servicio de tareas y el servicio de API de tareas en el constructor
   constructor(
     public tareaService: TareaService,
     private tareaApi: TareaApi,
   ) {}
 
+  // Variables para manejar la lista de tareas obtenidas desde la API y el estado de carga
   todos: Todo[] = [];
   cargando: boolean = false;
   errorCarga: boolean = false;
   respuestaRecibida: boolean = false;
 
+  //Inyectamos el servicio de tareas y llamamos a sus métodos para agregar, eliminar y cambiar el estado de las tareas.
   agregarTarea(nombre: string): void {
     this.tareaService.agregarTarea(nombre);
   }
@@ -39,6 +44,7 @@ export class Tareas implements OnInit {
     this.tareaService.cambiarEstado(tarea);
   }
 
+  //CRUD GET / Obtener tareas
   cargarTareas(): void {
     this.errorCarga = false;
     this.cargando = true;
@@ -57,6 +63,7 @@ export class Tareas implements OnInit {
     });
   }
 
+  //CRUD POST / Crear tarea (CONSOLA)
   crearTareaPrueba(): void {
     const nuevaTarea: Todo = {
       userId: 1,
@@ -67,7 +74,7 @@ export class Tareas implements OnInit {
 
     this.tareaApi.crearTarea(nuevaTarea).subscribe({
       next: (respuesta) => {
-        console.log('Tarea creada:', respuesta);
+        this.todos.push(respuesta);
       },
       error: (error) => {
         console.log('Error al crear la tarea:', error);
@@ -75,6 +82,7 @@ export class Tareas implements OnInit {
     });
   }
 
+  //CRUD PUT / Actualizar tarea (CONSOLA)
   actualizarTareaPrueba(): void {
     const tareaActualizada: Todo = {
       userId: 1,
@@ -93,13 +101,33 @@ export class Tareas implements OnInit {
     });
   }
 
-  eliminarTareaPrueba(): void {
-    this.tareaApi.eliminarTarea(5).subscribe({
-      next: (respuesta) => {
-        console.log('Tarea eliminada:', respuesta);
+  //CRUD DELETE / Eliminar tarea
+  eliminarTodo(todo: Todo): void {
+    this.tareaApi.eliminarTarea(todo.id).subscribe({
+      next: () => {
+        this.todos = this.todos.filter((elemento) => elemento.id !== todo.id);
       },
       error: (error) => {
         console.log('Error al eliminar:', error);
+      },
+    });
+  }
+
+  //CRUD PUT / Cambiar estado
+  cambiarEstadoTodo(todo: Todo): void {
+    const tareaActualizada: Todo = {
+      ...todo,
+      completed: !todo.completed,
+    };
+
+    this.tareaApi.actualizarTarea(todo.id, tareaActualizada).subscribe({
+      next: (respuesta) => {
+        this.todos = this.todos.map((elemento) =>
+          elemento.id === respuesta.id ? respuesta : elemento,
+        );
+      },
+      error: (error) => {
+        console.log('Error al actualizar:', error);
       },
     });
   }
