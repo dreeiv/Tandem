@@ -3,6 +3,13 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "type": "java",
+      "name": "TandemApiApplication",
+      "request": "launch",
+      "mainClass": "com.tandem.TandemApiApplication",
+      "projectName": "com.tandem-tandem-api"
+    },
+    {
       "name": "ng serve",
       "type": "chrome",
       "request": "launch",
