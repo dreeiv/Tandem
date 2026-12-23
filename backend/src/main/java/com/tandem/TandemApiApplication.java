@@ -9,5 +9,4 @@ public class TandemApiApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(TandemApiApplication.class, args);
 	}
-
 }

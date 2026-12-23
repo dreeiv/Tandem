@@ -4,19 +4,19 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import com.tandem.model.Tarea;
+import com.tandem.repository.TareaRepository;
 
 @Service
 public class TareaService {
 
+    private final TareaRepository tareaRepository;
+
+    public TareaService(TareaRepository tareaRepository) {
+        this.tareaRepository = tareaRepository;
+    }
+
     public List<Tarea> obtenerTareas() {
-
-        List<Tarea> tareas = new ArrayList<>();
-
-        tareas.add(new Tarea(1, "Estudiar Java", false));
-        tareas.add(new Tarea(2, "Entrenar", true));
-
-        return tareas;
+        return tareaRepository.findAll();
     }
 }

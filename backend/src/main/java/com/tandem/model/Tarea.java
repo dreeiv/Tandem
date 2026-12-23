@@ -1,7 +1,15 @@
 package com.tandem.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+
+@Entity
 public class Tarea {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String titulo;
     private boolean completada;
@@ -12,6 +20,15 @@ public class Tarea {
         this.completada = completada;
     }
 
+    protected Tarea() {
+    }
+
+    public Tarea(String titulo, boolean completada) {
+        this.titulo = titulo;
+        this.completada = completada;
+    }
+
+    //Getters y Setters
     public int getId() {
         return id;
     }
