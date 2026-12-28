@@ -28,7 +28,7 @@ public class Tarea {
         this.completada = completada;
     }
 
-    //Getters y Setters
+    // Getters y Setters
     public int getId() {
         return id;
     }
@@ -39,5 +39,13 @@ public class Tarea {
 
     public boolean isCompletada() {
         return completada;
+    }
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public void setCompletada(boolean completada) {
+        this.completada = completada;
     }
 }
