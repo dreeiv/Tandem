@@ -17,6 +17,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.http.ResponseEntity;
 
+import jakarta.validation.Valid;
+
 import java.util.List;
 
 @RestController
@@ -45,14 +47,14 @@ public class HolaController {
 
     @PostMapping("/api/tareas")
     @ResponseStatus(HttpStatus.CREATED)
-    public Tarea crearTarea(@RequestBody Tarea tarea) {
+    public Tarea crearTarea(@Valid @RequestBody Tarea tarea) {
         return tareaService.guardarTarea(tarea);
     }
 
     @PutMapping("/api/tareas/{id}")
     public ResponseEntity<Tarea> actualizarTarea(
             @PathVariable int id,
-            @RequestBody Tarea tarea) {
+            @Valid @RequestBody Tarea tarea) {
 
         Optional<Tarea> tareaActualizada = tareaService.actualizarTarea(id, tarea);
 
