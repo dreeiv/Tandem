@@ -13,8 +13,8 @@ public class Tarea {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    @NotBlank 
-    @Size(max = 100)
+    @NotBlank(message = "El título no puede estar vacío.")
+    @Size(max = 100, message = "El título no puede superar los 100 caracteres.")
     private String titulo;
     private boolean completada;
 
